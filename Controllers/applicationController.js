@@ -115,7 +115,7 @@ const getApplicantAllApplications = catchAsyncErrors(async (req, res, next) => {
     return next(new ErrorHandler("Employer not allowed to access this request"), 400)
   }
   const { id } = req.user;
-  const applications = await Application.find({ "applicantID.user": id });
+  const applications = await Application.find({ "applicantID.user": id }).populate("jobId", "title companyName location");
   console.log("applications", applications);
 
   res.status(200).json({
