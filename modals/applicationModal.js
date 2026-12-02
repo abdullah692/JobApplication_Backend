@@ -63,6 +63,11 @@ const applicationModal = new mongoose.Schema({
       required: false,
     },
   },
+  applicationStatus: {
+  type: String,
+  enum: ["Pending", "Reviewed", "Accepted", "Rejected"],
+  default: "Pending",
+},
   // jobDetails:{
   //   type: Object, // Stores the file path or filename
   //     required: false,

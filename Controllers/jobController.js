@@ -110,7 +110,9 @@ const getSingleJob = catchAsyncErrors(async (req, res, next) => {
 const updateJob = catchAsyncErrors(async (req, res, next) => {
   const { role } = req.user;
   if (role == "Job Seeker") {
-    new ErrorHandler("Job Seeker not allowed to access this resource.", 400)
+    return next(
+      new ErrorHandler("Job Seeker not allowed to access this resource.", 400)
+    )
   }
   const { id } = req.params;
 
@@ -137,7 +139,9 @@ const updateJob = catchAsyncErrors(async (req, res, next) => {
 const deleteJob = catchAsyncErrors(async (req, res, next) => {
   const { role } = req.user;
   if (role == "Job Seeker") {
-    new ErrorHandler("Job Seeker not allowed to access this resource.", 400)
+    return next(
+      new ErrorHandler("Job Seeker not allowed to access this resource.", 400)
+    )
   }
   const { id } = req.params;
 
